@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airbnb Supplies Deal Tracker</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f7fa; color: #1a1a2e; font-size: 14px; }
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 20px 24px; }
+  .header h1 { font-size: 20px; font-weight: 700; }
+  .header p { opacity: 0.7; font-size: 13px; margin-top: 4px; }
+  .tabs { display: flex; background: white; border-bottom: 2px solid #e8ecf0; padding: 0 16px; gap: 4px; }
+  .tab { padding: 12px 16px; cursor: pointer; font-size: 13px; font-weight: 500; color: #666; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.15s; }
+  .tab.active { color: #2563eb; border-bottom-color: #2563eb; }
+  .tab:hover:not(.active) { color: #333; }
+  .content { padding: 16px; display: none; }
+  .content.active { display: block; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .card { background: white; border-radius: 10px; padding: 14px; border: 1px solid #e8ecf0; }
+  .card .label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+  .card .value { font-size: 22px; font-weight: 700; color: #2563eb; margin-top: 4px; }
+  .card .sub { font-size: 11px; color: #aaa; margin-top: 2px; }
+  .card.green .value { color: #16a34a; }
+  .section-title { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .badge.new { background: #eff6ff; color: #2563eb; }
+  .badge.expires { background: #fffbeb; color: #d97706; }
+  table { width: 100%; background: white; border-radius: 10px; border: 1px solid #e8ecf0; overflow: hidden; border-collapse: collapse; font-size: 13px; }
+  thead th { background: #f8fafc; padding: 10px 12px; text-align: left; font-weight: 600; color: #555; font-size: 12px; text-transform: uppercase; letter-spacing: 0.3px; border-bottom: 1px solid #e8ecf0; }
+  tbody td { padding: 10px 12px; border-bottom: 1px solid #f0f4f8; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafbff; }
+  .store-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+  .store-costco { background: #e0f2fe; color: #0369a1; }
+  .store-sams { background: #fef3c7; color: #92400e; }
+  .store-target { background: #fce7f3; color: #9d174d; }
+  .store-walmart { background: #ede9fe; color: #5b21b6; }
+  .store-amazon { background: #fff7ed; color: #c2410c; }
+  .price { font-weight: 700; font-size: 15px; }
+  .price-per { font-size: 11px; color: #888; }
+  .save { color: #16a34a; font-weight: 700; font-size: 12px; }
+  .score-bar { display: flex; align-items: center; gap: 8px; }
+  .bar-bg { flex: 1; height: 6px; background: #e8ecf0; border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .product-card { background: white; border-radius: 10px; padding: 14px; border: 1px solid #e8ecf0; }
+  .product-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .product-card .cat { font-size: 11px; color: #888; margin-bottom: 10px; }
+  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid #f5f7fa; }
+  .price-row:last-child { border-bottom: none; }
+  .price-row .store-name { font-size: 12px; color: #555; }
+  .price-row .p { font-size: 13px; font-weight: 700; }
+  .price-row .pp { font-size: 11px; color: #888; }
+  .best-value { background: #f0fdf4; border-radius: 6px; padding: 2px 6px; font-size: 11px; color: #16a34a; font-weight: 600; }
+  .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .calc-grid { grid-template-columns: 1fr; } }
+  .calc-card { background: white; border-radius: 10px; border: 1px solid #e8ecf0; padding: 16px; }
+  .calc-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+  .input-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .input-row label { font-size: 12px; color: #555; }
+  .input-row input, .input-row select { border: 1px solid #d1d5db; border-radius: 6px; padding: 5px 8px; font-size: 13px; width: 100px; }
+  .result-box { background: #f0fdf4; border-radius: 8px; padding: 12px; margin-top: 12px; }
+  .result-box .rec { font-size: 13px; color: #166534; font-weight: 500; }
+  .result-box .saving { font-size: 20px; font-weight: 800; color: #16a34a; margin-top: 4px; }
+  .alert-item { background: white; border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; border: 1px solid #e8ecf0; border-left: 3px solid #2563eb; display: flex; justify-content: space-between; align-items: flex-start; }
+  .alert-item.hot { border-left-color: #dc2626; }
+  .alert-item.good { border-left-color: #16a34a; }
+  .alert-title { font-weight: 600; font-size: 13px; }
+  .alert-detail { font-size: 12px; color: #666; margin-top: 2px; }
+  .alert-date { font-size: 11px; color: #aaa; white-space: nowrap; }
+  .tip-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: #1e40af; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filter-btn { padding: 5px 12px; border-radius: 20px; border: 1px solid #d1d5db; background: white; cursor: pointer; font-size: 12px; font-weight: 500; color: #555; }
+  .filter-btn.active { background: #2563eb; color: white; border-color: #2563eb; }
+  .empty { text-align: center; padding: 40px; color: #aaa; font-size: 14px; }
+  .pick-row { background: #f0fdf4 !important; }
+  .pick-badge { display: inline-flex; align-items: center; gap: 3px; background: #16a34a; color: white; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 20px; margin-left: 6px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🏠 Airbnb Supplies Deal Tracker</h1>
+  <p>Costco · Sam's Club · Target · Walmart · Amazon &nbsp;|&nbsp; Updated June 9, 2026</p>
+</div>
+<div class="tabs">
+  <div class="tab active" onclick="showTab('deals',event)">🔥 Current Deals</div>
+  <div class="tab" onclick="showTab('compare',event)">💲 Price Compare</div>
+  <div class="tab" onclick="showTab('calc',event)">📦 Buy Calculator</div>
+  <div class="tab" onclick="showTab('alerts',event)">🔔 Deal History</div>
+</div>
+<div id="tab-deals" class="content active">
+  <div class="cards" id="summary-cards"></div>
+  <div class="tip-box" id="tip-box"></div>
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterDeals('all',this)">All</button>
+    <button class="filter-btn" onclick="filterDeals('costco',this)">Costco</button>
+    <button class="filter-btn" onclick="filterDeals('sams',this)">Sam's Club</button>
+    <button class="filter-btn" onclick="filterDeals('target',this)">Target</button>
+    <button class="filter-btn" onclick="filterDeals('walmart',this)">Walmart</button>
+    <button class="filter-btn" onclick="filterDeals('amazon',this)">Amazon</button>
+  </div>
+  <table id="deals-table">
+    <thead><tr><th>Product</th><th>Store</th><th>Price</th><th>Savings</th><th>Category</th><th>Expires</th><th>Value</th></tr></thead>
+    <tbody id="deals-tbody"></tbody>
+  </table>
+</div>
+<div id="tab-compare" class="content">
+  <div class="tip-box">💡 <strong>Rule of thumb:</strong> Costco & Sam's = best unit price on bulk. Target = best for stackable coupons. Amazon Subscribe & Save = best for repeat items with no membership.</div>
+  <div class="history-grid" id="compare-grid"></div>
+</div>
+<div id="tab-calc" class="content">
+  <div class="tip-box">📦 <strong>Airbnb Buying Strategy:</strong> Buy 2–3 months of supply when price drops ≥15% below average.</div>
+  <div class="calc-grid">
+    <div class="calc-card"><h4>🧺 Laundry Detergent</h4><div class="input-row"><label>Loads/month</label><input type="number" id="loads-month" value="20" min="1" oninput="calcAll()"></div><div class="input-row"><label>Units</label><input type="number" id="airbnb-units" value="1" min="1" oninput="calcAll()"></div><div class="result-box"><div class="rec" id="laundry-rec">—</div><div class="saving" id="laundry-saving"></div></div></div>
+    <div class="calc-card"><h4>🍽️ Dishwasher Pods</h4><div class="input-row"><label>Cycles/month</label><input type="number" id="dish-month" value="15" min="1" oninput="calcAll()"></div><div class="input-row"><label>Units</label><input type="number" id="dish-units" value="1" min="1" oninput="calcAll()"></div><div class="result-box"><div class="rec" id="dish-rec">—</div><div class="saving" id="dish-saving"></div></div></div>
+    <div class="calc-card"><h4>🧴 Cleaner</h4><div class="input-row"><label>Bottles/month</label><input type="number" id="clean-month" value="2" min="1" oninput="calcAll()"></div><div class="input-row"><label>Units</label><input type="number" id="clean-units" value="1" min="1" oninput="calcAll()"></div><div class="result-box"><div class="rec" id="clean-rec">—</div><div class="saving" id="clean-saving"></div></div></div>
+    <div class="calc-card"><h4>🧻 Paper Products</h4><div class="input-row"><label>Rolls/month</label><input type="number" id="paper-month" value="4" min="1" oninput="calcAll()"></div><div class="input-row"><label>Units</label><input type="number" id="paper-units" value="1" min="1" oninput="calcAll()"></div><div class="result-box"><div class="rec" id="paper-rec">—</div><div class="saving" id="paper-saving"></div></div></div>
+  </div>
+  <div class="calc-card" style="margin-top:14px;"><h4>💰 Total Annual Savings vs Retail</h4><div id="total-detail" style="font-size:13px;color:#555;line-height:1.8;"></div><div style="margin-top:8px;padding-top:8px;border-top:1px solid #e8ecf0;"><span style="font-size:14px;color:#555;">Est. Annual Savings:</span><span id="annual-total" style="font-size:24px;font-weight:800;color:#16a34a;margin-left:8px;">$0</span></div></div>
+</div>
+<div id="tab-alerts" class="content">
+  <div class="section-title">🔔 Recent Deal Alerts <span class="badge new">Weekly Scan Active</span></div>
+  <div id="alerts-list"></div>
+  <div class="section-title" style="margin-top:20px;">📋 Manual Price Log <button onclick="addLog()" style="margin-left:auto;padding:5px 12px;background:#2563eb;color:white;border:none;border-radius:6px;cursor:pointer;font-size:12px;">+ Add Entry</button></div>
+  <table><thead><tr><th>Date</th><th>Product</th><th>Store</th><th>Price</th><th>Notes</th></tr></thead><tbody id="log-tbody"></tbody></table>
+</div>
+<script>
+// ===== UPDATE THESE ARRAYS EACH WEEK =====
+const DEALS = [
+  {product:"Cascade Platinum Plus Dishwasher Pods, 82-ct",store:"costco",price:"~$19.99",save:"$5.00 off",ppu:"~$0.24/pod · starts Jun 15",cat:"Dishwasher",expires:"Jul 19",score:92,pick:true,url:"https://costco97.com/costco-coupon-book/"},
+  {product:"Lysol Disinfecting Wipes, 4 × 95-ct",store:"costco",price:"$10.99",save:"$3.00 off",ppu:"$0.029/wipe · starts Jun 15",cat:"Cleaning",expires:"Jul 19",score:91,pick:true,url:"https://costco97.com/costco-coupon-book/"},
+  {product:"Kirkland Signature Ultra Clean Liquid Detergent, 146 loads",store:"costco",price:"~$17.99",save:"$3.60 off",ppu:"~$0.12/load · starts Jun 15",cat:"Laundry",expires:"Jul 19",score:90,pick:true,url:"https://costco97.com/costco-coupon-book/"},
+  {product:"Persil ProClean Liquid Detergent, 84 oz",store:"walmart",price:"$8.97",save:"$4 Walmart Cash",ppu:"~$0.16/load · clip offer first",cat:"Laundry",expires:"Jun 30",score:89,pick:true,url:"https://thekrazycouponlady.com/coupons/laundry"},
+  {product:"Bounty Advanced Paper Towels, 12 rolls",store:"costco",price:"~$19.39",save:"$5.60 off",ppu:"~$1.62/roll · starts Jun 15",cat:"Paper",expires:"Jul 19",score:88,pick:true,url:"https://costco97.com/costco-coupon-book/"},
+  {product:"Cascade Platinum Pods, 71-ct (Subscribe & Save + 20% coupon)",store:"amazon",price:"$14.95",save:"~25% off",ppu:"$0.21/pod",cat:"Dishwasher",expires:"Ongoing",score:87,url:"https://hip2save.com/deals/cascade-platinum/"},
+  {product:"P&G Household Bundle (Tide/Bounty/Charmin/Cascade/Dawn) — spend $50",store:"target",price:"$50.00",save:"$15 gift card (30% back)",ppu:"Mix & match · stacks w/ P&G rebate",cat:"Multi",expires:"~Jun 13",score:86,pick:true,url:"https://clarkdeals.com/home-kitchen/household-essentials-target/"},
+  {product:"Charmin Ultra Soft Toilet Paper, 30 rolls",store:"costco",price:"~$22.49",save:"$6.50 off",ppu:"~$0.75/roll · starts Jun 15",cat:"Paper",expires:"Jul 19",score:85,url:"https://costco97.com/costco-coupon-book/"},
+  {product:"Persil ProClean Liquid Detergent, 150 oz",store:"walmart",price:"$14.97",save:"Ibotta rebate",ppu:"~$0.15/load",cat:"Laundry",expires:"Jun 30",score:84,url:"https://thekrazycouponlady.com/coupons/laundry"},
+  {product:"Member's Mark Ultimate Clean Detergent, 166 loads",store:"sams",price:"~$15.98",save:"Everyday low",ppu:"~$0.10/load",cat:"Laundry",expires:"Ongoing",score:82,url:"https://www.samsclub.com/b/laundry/1559"},
+  {product:"Bounty Select-A-Size Paper Towels, 12 rolls",store:"sams",price:"$20.68",save:"$5.00 Instant Savings",ppu:"$1.72/roll · new IS book Jun 10",cat:"Paper",expires:"Jul 5",score:80,url:"https://www.samsclub.com/b/instantsavings-cleaning-laundry/10250130"},
+  {product:"Tide PODS Free & Gentle, 152-ct",store:"costco",price:"$29.69",save:"$3.30 off",ppu:"$0.20/pod",cat:"Laundry",expires:"Ongoing",score:78,url:"https://app.warehouserunner.com/costco/2700048-tide-pods-free-and-gentle-152-count"},
+  {product:"Bounce Dryer Sheets, 400-ct",store:"sams",price:"~$10.98",save:"Everyday low",ppu:"~$0.027/sheet",cat:"Laundry",expires:"Ongoing",score:75,url:"https://www.samsclub.com/b/laundry/1559"},
+  {product:"OxiClean White Revive Whitener + Stain Remover Powder, 5 lb",store:"walmart",price:"~$11.97",save:"Everyday low",ppu:"~$0.13/load · best for white linens/towels",cat:"Stain Remover",expires:"Ongoing",score:81,pick:true,url:"https://www.walmart.com/ip/OxiClean-White-Revive-Laundry-Whitener-Stain-Remover-5-Lbs/975784051"},
+  {product:"OxiClean White Revive Powder, 5 lb (Subscribe & Save)",store:"amazon",price:"~$12.34",save:"~15% S&S",ppu:"~$0.14/load",cat:"Stain Remover",expires:"Ongoing",score:76,url:"https://www.amazon.com/OxiClean-Revive-Laundry-Whitener-Remover/dp/B00IA9QTAI"},
+  {product:"OxiClean Versatile Stain Remover, 7.22 lb (Subscribe & Save)",store:"amazon",price:"~$16.10",save:"~15% S&S",ppu:"~$0.11/load",cat:"Stain Remover",expires:"Ongoing",score:72,url:"https://thekrazycouponlady.com/coupons/oxiclean"}
+];
+const COMPARE_DATA = [
+  {name:"Laundry Detergent",cat:"Cost per load",prices:[
+    {store:"Sam's Club — Member's Mark 166 ld",price:"~$15.98",pp:"$0.10/load",best:true,url:"https://www.samsclub.com/b/laundry/1559"},
+    {store:"Costco — Kirkland Ultra Clean (Jun 15+)",price:"~$17.99",pp:"$0.12/load"},
+    {store:"Walmart — Persil 84 oz (after WM Cash)",price:"$8.97",pp:"$0.16/load"},
+    {store:"Costco — Tide PODS 152-ct",price:"$29.69",pp:"$0.20/pod"}]},
+  {name:"Dishwasher Pods (Cascade)",cat:"Platinum line, per pod",prices:[
+    {store:"Amazon — 71-ct S&S + coupon",price:"$14.95",pp:"$0.21/pod",best:true,url:"https://hip2save.com/deals/cascade-platinum/"},
+    {store:"Costco — Platinum Plus 82-ct (Jun 15+)",price:"~$19.99",pp:"$0.24/pod"},
+    {store:"Target — 62-ct (w/ gift-card deal)",price:"~$19.89",pp:"$0.32/pod"}]},
+  {name:"Paper Towels (Bounty)",cat:"Per roll",prices:[
+    {store:"Costco — Advanced 12-pk (Jun 15+)",price:"~$19.39",pp:"$1.62/roll",best:true},
+    {store:"Sam's Club — Select-A-Size 12-pk",price:"$20.68",pp:"$1.72/roll",url:"https://www.samsclub.com/b/instantsavings-cleaning-laundry/10250130"},
+    {store:"Walmart — 6 triple rolls",price:"~$17.97",pp:"$2.99/triple"}]},
+  {name:"Toilet Paper (Charmin)",cat:"Per roll",prices:[
+    {store:"Costco — Ultra Soft 30-pk (Jun 15+)",price:"~$22.49",pp:"$0.75/roll",best:true},
+    {store:"Sam's Club — 32-pk",price:"~$24.98",pp:"$0.78/roll"},
+    {store:"Target — 24-pk (w/ gift-card deal)",price:"~$24.99",pp:"$1.04/roll"}]},
+  {name:"Disinfecting Wipes (Lysol)",cat:"Per wipe",prices:[
+    {store:"Costco — 4 × 95-ct (Jun 15+)",price:"$10.99",pp:"$0.029/wipe",best:true,url:"https://costco97.com/costco-coupon-book/"},
+    {store:"Sam's Club — 4 × 95-ct",price:"~$13.48",pp:"$0.035/wipe"},
+    {store:"Amazon — 4 × 80-ct",price:"~$14.36",pp:"$0.045/wipe"}]}
+];
+const ALERTS = [
+  {type:"hot",title:"Costco June/July coupon book — big P&G discounts start Jun 15",detail:"Cascade Platinum Plus −$5, Bounty −$5.60, Charmin −$6.50, Lysol wipes → $10.99, Kirkland detergent −$3.60. Valid Jun 15 – Jul 19. Wait until Jun 15 to buy these at Costco.",date:"Jun 9"},
+  {type:"good",title:"Walmart: Persil 84 oz → $8.97 after $4 Walmart Cash",detail:"Clip the offer in your Walmart account before checkout. 150 oz → $14.97 via Ibotta. Both end Jun 30.",date:"Jun 9"},
+  {type:"good",title:"Target: $15 gift card with $50 P&G household purchase",detail:"Tide, Bounty, Charmin, Cascade, Dawn qualify ($5 GC at $20 spend tier). Stacks with the P&G 'Bring Home the Best' $5 rebate — effective ~30%+ back.",date:"Jun 9"},
+  {type:"",title:"Sam's Club new Instant Savings book runs Jun 10 – Jul 5",detail:"Bounty 12-roll $20.68 after $5 Instant Savings carried over; check the new book tomorrow for Cascade and Tide offers.",date:"Jun 9"},
+  {type:"",title:"Data note: prices marked ~ are estimates",detail:"Coupon-book discount amounts are confirmed from published sources; final shelf prices vary by warehouse/region. Verify in the store app before a big stock-up run.",date:"Jun 9"}
+];
+// =========================================
+
+const SC = { costco:'store-costco', sams:'store-sams', target:'store-target', walmart:'store-walmart', amazon:'store-amazon' };
+const SL = { costco:'Costco', sams:"Sam's Club", target:'Target', walmart:'Walmart', amazon:'Amazon' };
+
+function showTab(id, e) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById('tab-'+id).classList.add('active');
+  if(id==='compare') renderCompare();
+  if(id==='calc') calcAll();
+}
+
+function renderDeals(filter) {
+  const picks = DEALS.filter(d=>d.pick).sort((a,b)=>b.score-a.score);
+  const best = picks[0];
+  document.getElementById('summary-cards').innerHTML = `
+    <div class="card green"><div class="label">Best Deal Now</div><div class="value">${best?best.save:'—'}</div><div class="sub">${best?best.product.split(' ').slice(0,3).join(' '):'—'}</div></div>
+    <div class="card"><div class="label">Expiring Soon</div><div class="value">${DEALS.filter(d=>d.expires&&d.expires!=='N/A'&&d.expires!=='Ongoing').length}</div><div class="sub">Active sale deals</div></div>
+    <div class="card green"><div class="label">My Picks</div><div class="value">${DEALS.filter(d=>d.pick).length}</div><div class="sub">Recommended buys</div></div>
+    <div class="card"><div class="label">Total Deals</div><div class="value">${DEALS.length}</div><div class="sub">Across all stores</div></div>`;
+  const urgentDeals = DEALS.filter(d=>d.pick&&d.expires&&d.expires!=='N/A'&&d.expires!=='Ongoing');
+  document.getElementById('tip-box').innerHTML = urgentDeals.length ? '⚠️ <strong>Act soon:</strong> ' + urgentDeals.map(d=>`${d.product.split(' ').slice(0,3).join(' ')} (${d.save} @ ${SL[d.store]}, expires ${d.expires})`).join(' · ') : '✅ No urgent expiring deals right now.';
+  const filtered = (filter==='all'?DEALS:DEALS.filter(d=>d.store===filter)).slice().sort((a,b)=>b.score-a.score);
+  document.getElementById('deals-tbody').innerHTML = filtered.map(d=>{
+    const sc = d.score>=90?'#16a34a':d.score>=75?'#d97706':'#dc2626';
+    return `<tr class="${d.pick?'pick-row':''}">
+      <td><strong>${d.url?`<a href="${d.url}" target="_blank" style="color:#2563eb;text-decoration:none;">${d.product} ↗</a>`:d.product}</strong>${d.pick?'<span class="pick-badge">✓ Pick</span>':''}<br><span class="price-per">${d.ppu}</span></td>
+      <td><span class="store-tag ${SC[d.store]||''}">${SL[d.store]||d.store}</span></td>
+      <td><span class="price">${d.price}</span></td>
+      <td><span class="save">${d.save}</span></td>
+      <td><span style="font-size:12px;color:#555;">${d.cat}</span></td>
+      <td><span class="badge expires">${d.expires}</span></td>
+      <td><div class="score-bar"><div class="bar-bg"><div class="bar-fill" style="width:${d.score}%;background:${sc};"></div></div><span style="font-size:11px;font-weight:700;color:${sc};min-width:28px;">${d.score}</span></div></td>
+    </tr>`;
+  }).join('')||'<tr><td colspan="7" class="empty">No deals.</td></tr>';
+}
+
+function filterDeals(f, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDeals(f);
+}
+
+function renderCompare() {
+  document.getElementById('compare-grid').innerHTML = COMPARE_DATA.map(p=>`
+    <div class="product-card"><h4>${p.name}</h4><div class="cat">${p.cat}</div>
+    ${p.prices.map(r=>`<div class="price-row"><span class="store-name">${r.url?`<a href="${r.url}" target="_blank" style="color:#2563eb;text-decoration:none;">${r.store} ↗</a>`:r.store}</span><span><span class="p">${r.price}</span><span class="pp"> · ${r.pp}</span>${r.best?'<span class="best-value">Best</span>':''}</span></div>`).join('')}
+    </div>`).join('');
+}
+
+function calcAll() {
+  const loads=(+document.getElementById('loads-month').value||20)*(+document.getElementById('airbnb-units').value||1);
+  const dish=(+document.getElementById('dish-month').value||15)*(+document.getElementById('dish-units').value||1);
+  const clean=(+document.getElementById('clean-month').value||2)*(+document.getElementById('clean-units').value||1);
+  const paper=(+document.getElementById('paper-month').value||4)*(+document.getElementById('paper-units').value||1);
+  const lSave=(0.25-0.09)*loads*12, dSave=(0.35-0.24)*dish*12, cSave=(5.50-4.0)*clean*12, pSave=(2.25-1.67)*paper*12;
+  document.getElementById('laundry-rec').innerHTML=`${loads} loads/month → buy ECOS at Costco ($0.09/load)`;
+  document.getElementById('laundry-saving').textContent=`Save $${lSave.toFixed(0)}/yr vs retail`;
+  document.getElementById('dish-rec').innerHTML=`${dish} cycles/month → Cascade Pacs at Costco ($0.24/pod)`;
+  document.getElementById('dish-saving').textContent=`Save $${dSave.toFixed(0)}/yr vs retail`;
+  document.getElementById('clean-rec').innerHTML=`${clean} bottles/month → Lysol at Costco (~$4/bottle)`;
+  document.getElementById('clean-saving').textContent=`Save $${cSave.toFixed(0)}/yr vs retail`;
+  document.getElementById('paper-rec').innerHTML=`${paper} rolls/month → Sam's Club bulk`;
+  document.getElementById('paper-saving').textContent=`Save $${pSave.toFixed(0)}/yr vs retail`;
+  const total=lSave+dSave+cSave+pSave;
+  document.getElementById('annual-total').textContent=`$${Math.round(total)}`;
+  document.getElementById('total-detail').innerHTML=`Laundry: <strong>$${Math.round(lSave)}/yr</strong><br>Dishwasher: <strong>$${Math.round(dSave)}/yr</strong><br>Cleaning: <strong>$${Math.round(cSave)}/yr</strong><br>Paper: <strong>$${Math.round(pSave)}/yr</strong>`;
+}
+
+function renderAlerts() {
+  document.getElementById('alerts-list').innerHTML=ALERTS.map(a=>`<div class="alert-item ${a.type}"><div><div class="alert-title">${a.title}</div><div class="alert-detail">${a.detail}</div></div><div class="alert-date">${a.date}</div></div>`).join('');
+  renderLog();
+}
+
+let priceLog=JSON.parse(localStorage.getItem('price-log')||'[]');
+function renderLog(){const tb=document.getElementById('log-tbody');tb.innerHTML=priceLog.length?priceLog.map((e,i)=>`<tr><td>${e.date}</td><td>${e.product}</td><td>${e.store}</td><td><strong>$${e.price}</strong></td><td>${e.notes} <button onclick="deleteLog(${i})" style="border:none;background:none;cursor:pointer;color:#dc2626;font-size:12px;">✕</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">No entries yet.</td></tr>';}
+function addLog(){const p=prompt("Product:");if(!p)return;const s=prompt("Store:");if(!s)return;const pr=prompt("Price ($):");if(!pr)return;const n=prompt("Notes:")||"";priceLog.unshift({date:new Date().toLocaleDateString(),product:p,store:s,price:pr,notes:n});localStorage.setItem('price-log',JSON.stringify(priceLog));renderLog();}
+function deleteLog(i){priceLog.splice(i,1);localStorage.setItem('price-log',JSON.stringify(priceLog));renderLog();}
+
+renderDeals('all');
+renderAlerts();
+calcAll();
+</script>
+</body>
+</html>
