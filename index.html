@@ -82,7 +82,7 @@
 <body>
 <div class="header">
   <h1>🏠 Airbnb Supplies Deal Tracker</h1>
-  <p>Costco · Sam's Club · Target · Walmart · Amazon &nbsp;|&nbsp; Updated June 15, 2026</p>
+  <p>Costco · Sam's Club · Target · Walmart · Amazon &nbsp;|&nbsp; Updated June 19, 2026</p>
 </div>
 <div class="tabs">
   <div class="tab active" onclick="showTab('deals',event)">🔥 Current Deals</div>
@@ -129,56 +129,51 @@
 <script>
 // ===== UPDATE THESE ARRAYS EACH WEEK =====
 const DEALS = [
-  {product:"Tide Spring Meadow PODS 156 ct", store:"costco", price:"$21.99", save:"Save $6", cat:"Laundry Pods", expires:"Jul 19", ppu:"$0.14/pod", score:92, pick:true},
-  {product:"Cascade Platinum Plus Dishwasher Pods 82 ct", store:"costco", price:"$14.99", save:"Save $5", cat:"Dishwasher", expires:"Jul 19", ppu:"$0.18/pod", score:91, pick:true},
-  {product:"Gain + OXI Liquid 170 oz / 159 loads", store:"costco", price:"$13.99", save:"Save $4", cat:"Laundry", expires:"Jul 19", ppu:"$0.09/load", score:90, pick:true},
-  {product:"Tide Ultra OXI Laundry Pods 100 ct", store:"costco", price:"$19.99", save:"Save $5", cat:"Laundry Pods", expires:"Jul 19", ppu:"$0.20/pod", score:88, pick:true},
-  {product:"Charmin Ultra Soft 30 Roll", store:"costco", price:"$20.49", save:"Save $6.50", cat:"Paper", expires:"Jul 19", ppu:"$0.68/roll", score:86, pick:true},
-  {product:"Lysol Disinfecting Wipes 4 x 95 ct", store:"costco", price:"$10.99", save:"Save $3", cat:"Cleaner", expires:"Jul 19", ppu:"$0.029/wipe", score:84, pick:true},
-  {product:"OxiClean Max Efficiency Odor Blaster 11 lb", store:"costco", price:"$12.99", save:"Save $5", cat:"Stain Remover", expires:"Jul 19", ppu:"$0.07/oz", score:83},
-  {product:"Bounty Advanced Paper Towels 12 / 103 sheets", store:"costco", price:"$21.39", save:"Save $5.60", cat:"Paper", expires:"Jul 19", ppu:"$1.78/roll", score:82},
-  {product:"Bounce Select-a-Size Dryer Sheets 400 ct", store:"costco", price:"$7.99", save:"Save $2.50", cat:"Laundry", expires:"Jul 19", ppu:"$0.02/sheet", score:80},
-  {product:"Tide + Downy Liquid April Fresh 128 oz", store:"costco", price:"$17.99", save:"Save $4", cat:"Laundry", expires:"Jul 19", ppu:"$0.20/load", score:80},
-  {product:"Lysol Laundry Sanitizer Crisp Linen 150 oz", store:"costco", price:"$9.99", save:"Save $4", cat:"Laundry", expires:"Jul 19", ppu:"$0.07/oz", score:78},
-  {product:"OxiClean White Revive Power Paks 24 ct (S&S)", store:"amazon", price:"$6.97", save:"Save ~15%", cat:"Stain Remover", expires:"Ongoing", ppu:"$0.29/pak", score:81, pick:true, url:"https://www.amazon.com/OxiClean-White-Revive-Laundry-Remover/dp/B00HTNTKY8"},
-  {product:"Cascade Complete Dishwasher Pods 78 ct (S&S)", store:"amazon", price:"$11.49", save:"Save ~12%", cat:"Dishwasher", expires:"Ongoing", ppu:"$0.15/pod", score:86, pick:true},
-  {product:"Charmin Ultra Soft 24 Mega (S&S)", store:"amazon", price:"$24.99", save:"Save ~10%", cat:"Paper", expires:"Ongoing", ppu:"$1.04/roll", score:77},
-  {product:"OxiClean White Revive Powder 3 lb", store:"walmart", price:"$8.98", save:"Save ~$1.50", cat:"Stain Remover", expires:"Ongoing", ppu:"$0.19/oz", score:80, pick:true, url:"https://www.walmart.com/ip/OxiClean-White-Revive-Laundry-Whitener-and-Laundry-Stain-Remover-Powder-3-lb/34334607"},
-  {product:"OxiClean White Revive Liquid 66 oz", store:"walmart", price:"$11.97", save:"Save ~$2", cat:"Stain Remover", expires:"Ongoing", ppu:"$0.18/oz", score:76, url:"https://www.walmart.com/ip/OxiClean-White-Revive-Laundry-Whitener-and-Laundry-Stain-Remover-Liquid-66-fl-oz/694414212"},
-  {product:"Cascade Complete Dishwasher Pods 78 ct", store:"walmart", price:"$13.97", save:"Save ~$2", cat:"Dishwasher", expires:"Ongoing", ppu:"$0.18/pod", score:79},
-  {product:"OxiClean White Revive Liquid 66 oz", store:"target", price:"$12.49", save:"Circle offer", cat:"Stain Remover", expires:"Jun 21", ppu:"$0.19/oz", score:75, url:"https://www.target.com/p/oxiclean-white-revive-liquid-laundry-additive-66-fl-oz/-/A-81260424"},
-  {product:"Tide PODS with OxiClean 32 ct", store:"target", price:"$11.99", save:"Circle offer", cat:"Laundry Pods", expires:"Jun 21", ppu:"$0.37/pod", score:74},
-  {product:"Clorox 2 Stain Remover & Color Booster 66 oz", store:"target", price:"$8.99", save:"Circle offer", cat:"Stain Remover", expires:"Jun 21", ppu:"$0.14/oz", score:72}
+  { product:"Tide PODS Spring Meadow Laundry Pacs, 156 ct", store:"sams", price:"$23.98", save:"Save $6", ppu:"$0.15/pod", cat:"Laundry Pods", expires:"2026-06-30", score:92, pick:true, url:"https://www.samsclub.com/browse/laundry-detergent/1110167" },
+  { product:"Kirkland Ultra Clean Free & Clear HE Liquid, 146 loads", store:"costco", price:"$21.49", save:"Best unit price", ppu:"$0.147/load", cat:"Laundry Detergent", expires:"Ongoing", score:90, pick:true, url:"https://www.costco.com/p/-/kirkland-signature-ultra-clean-free-clear-he-liquid-laundry-detergent-146-loads-194-fl-oz/100525739" },
+  { product:"Cascade Platinum Plus ActionPacs Fresh, 82 ct", store:"costco", price:"$23.79", save:"Save $2.90", ppu:"$0.29/pod", cat:"Dishwasher Pods", expires:"Ongoing", score:86, pick:true, url:"https://www.costco.com/p/-/cascade-platinum-plus-dishwasher-detergent-actionpacs-fresh-82-count/4000350951" },
+  { product:"Lysol Disinfecting Wipes, 4/95 ct (380 wipes)", store:"costco", price:"$10.99", save:"Save $3", ppu:"$0.029/wipe", cat:"Multi-Surface", expires:"2026-07-19", score:85, pick:true, url:"https://www.costco.com/" },
+  { product:"Tide HE Ultra Oxi Powder Original, 143 loads, 250 oz", store:"costco", price:"$23.99", save:"Save $6", ppu:"$0.168/load", cat:"Laundry Detergent", expires:"2026-07-19", score:84, pick:false, url:"https://www.costco.com/laundry-supplies.html" },
+  { product:"Bounty Paper Towels, 12 rolls / 108 sheet", store:"sams", price:"$20.00", save:"Best in class", ppu:"$1.67/roll", cat:"Paper Products", expires:"Ongoing", score:83, pick:true, url:"https://www.samsclub.com/" },
+  { product:"Bounty Advanced Paper Towels, 12/103 sheets", store:"costco", price:"$18.99", save:"Save $5.60", ppu:"$1.58/roll", cat:"Paper Products", expires:"2026-07-19", score:82, pick:false, url:"https://www.costco.com/" },
+  { product:"Charmin Ultra Soft Bath Tissue (bulk)", store:"costco", price:"$23.39", save:"Save $6.60", ppu:"~$0.95/roll", cat:"Paper Products", expires:"2026-07-19", score:80, pick:false, url:"https://www.costco.com/" },
+  { product:"Tide Ultra OXI Laundry Pods, 100 ct", store:"costco", price:"$22.99", save:"Save $5", ppu:"$0.23/pod", cat:"Laundry Pods", expires:"2026-07-19", score:80, pick:false, url:"https://www.costco.com/laundry-supplies.html" },
+  { product:"Tide Ultra Concentrated Liquid, 152 loads, 170 oz", store:"costco", price:"$24.99", save:"Save $5", ppu:"$0.164/load", cat:"Laundry Detergent", expires:"Ongoing", score:79, pick:false, url:"https://www.costco.com/p/-/tide-ultra-concentrated-liquid-laundry-detergent-152-loads-170-fl-oz/4000100321" },
+  { product:"Bounce Select-A-Size Dryer Sheets Outdoor Fresh, 400 ct", store:"costco", price:"$11.49", save:"Save $2.50", ppu:"$0.029/sheet", cat:"Dryer Sheets", expires:"2026-07-19", score:78, pick:false, url:"https://www.costco.com/" },
+  { product:"OxiClean White Revive Power Paks, 24 ct", store:"target", price:"$5.99", save:"Save ~$3", ppu:"$0.25/pak", cat:"Stain Remover", expires:"2026-06-28", score:78, pick:false, url:"https://www.target.com/p/oxiclean-white-revive-laundry-whitener-stain-remover-power-paks-24ct-21-1oz/-/A-47774997" },
+  { product:"OxiClean White Revive Liquid, 66 fl oz (Subscribe & Save)", store:"amazon", price:"$11.99", save:"Save ~$2 (S&S)", ppu:"$0.18/oz", cat:"Stain Remover", expires:"Ongoing", score:76, pick:false, url:"https://www.amazon.com/s?k=oxiclean+white+revive" },
+  { product:"OxiClean White Revive Powder, 3 lb", store:"walmart", price:"$8.97", save:"Everyday low", ppu:"$2.99/lb", cat:"Stain Remover", expires:"Ongoing", score:75, pick:false, url:"https://www.walmart.com/ip/OxiClean-White-Revive-Laundry-Whitener-and-Laundry-Stain-Remover-Powder-3-lb/34334607" },
+  { product:"Clorox 2 Stain Remover & Color Booster, 66 oz", store:"walmart", price:"$7.97", save:"Everyday low", ppu:"$0.12/oz", cat:"Stain Remover", expires:"Ongoing", score:70, pick:false, url:"https://www.walmart.com/" }
 ];
 const COMPARE_DATA = [
-  {name:"OxiClean White Revive", cat:"Stain Remover / Whitener", prices:[
-    {store:"Walmart (3 lb powder)", price:"$8.98", pp:"$0.19/oz", best:true},
-    {store:"Amazon (24 ct paks, S&S)", price:"$6.97", pp:"$0.29/pak"},
-    {store:"Target (66 oz liquid)", price:"$12.49", pp:"$0.19/oz"},
-    {store:"Walmart (66 oz liquid)", price:"$11.97", pp:"$0.18/oz"}
+  { name:"Tide Laundry Pods (per pod)", cat:"Laundry Pods", prices:[
+    { store:"Sam's Club · Spring Meadow 156 ct", price:"$23.98", pp:"$0.15/pod", best:true, url:"https://www.samsclub.com/browse/laundry-detergent/1110167" },
+    { store:"Costco · Free & Gentle 152 ct", price:"$23.99", pp:"$0.16/pod", best:false, url:"https://www.costco.com/laundry-supplies.html" },
+    { store:"Costco · Ultra OXI 100 ct", price:"$22.99", pp:"$0.23/pod", best:false, url:"https://www.costco.com/laundry-supplies.html" },
+    { store:"Target · 81 ct", price:"$19.99", pp:"$0.25/pod", best:false, url:"https://www.target.com/s/tide+pods" }
   ]},
-  {name:"Tide Laundry Pods", cat:"Laundry Pods", prices:[
-    {store:"Costco (Spring Meadow 156 ct)", price:"$21.99", pp:"$0.14/pod", best:true},
-    {store:"Costco (Ultra OXI 100 ct)", price:"$19.99", pp:"$0.20/pod"},
-    {store:"Target (w/ OxiClean 32 ct)", price:"$11.99", pp:"$0.37/pod"}
+  { name:"Cascade Platinum Plus Dishwasher Pods", cat:"Dishwasher Pods", prices:[
+    { store:"Costco · 82 ct", price:"$23.79", pp:"$0.29/pod", best:true, url:"https://www.costco.com/p/-/cascade-platinum-plus-dishwasher-detergent-actionpacs-fresh-82-count/4000350951" },
+    { store:"Sam's Club · 92 ct", price:"$28.98", pp:"$0.32/pod", best:false, url:"https://www.samsclub.com/" },
+    { store:"Amazon · 62 ct", price:"$21.99", pp:"$0.35/pod", best:false, url:"https://www.amazon.com/s?k=cascade+platinum+plus" }
   ]},
-  {name:"Cascade Dishwasher Pods", cat:"Dishwasher", prices:[
-    {store:"Amazon (Complete 78 ct, S&S)", price:"$11.49", pp:"$0.15/pod", best:true},
-    {store:"Costco (Platinum Plus 82 ct)", price:"$14.99", pp:"$0.18/pod"},
-    {store:"Walmart (Complete 78 ct)", price:"$13.97", pp:"$0.18/pod"}
+  { name:"OxiClean White Revive (whitener)", cat:"Stain Remover", prices:[
+    { store:"Target · Power Paks 24 ct", price:"$5.99", pp:"$0.25/pak", best:true, url:"https://www.target.com/p/oxiclean-white-revive-laundry-whitener-stain-remover-power-paks-24ct-21-1oz/-/A-47774997" },
+    { store:"Walmart · Powder 3 lb", price:"$8.97", pp:"$2.99/lb", best:false, url:"https://www.walmart.com/ip/OxiClean-White-Revive-Laundry-Whitener-and-Laundry-Stain-Remover-Powder-3-lb/34334607" },
+    { store:"Amazon · Liquid 66 oz", price:"$11.99", pp:"$0.18/oz", best:false, url:"https://www.amazon.com/s?k=oxiclean+white+revive" }
   ]},
-  {name:"Paper Products (Bounty / Charmin)", cat:"Paper", prices:[
-    {store:"Costco (Charmin 30 roll)", price:"$20.49", pp:"$0.68/roll", best:true},
-    {store:"Amazon (Charmin 24 mega, S&S)", price:"$24.99", pp:"$1.04/roll"},
-    {store:"Costco (Bounty 12 roll)", price:"$21.39", pp:"$1.78/roll"}
+  { name:"Bounty Paper Towels (per roll)", cat:"Paper Products", prices:[
+    { store:"Sam's Club · 12 rolls", price:"$20.00", pp:"$1.67/roll", best:true, url:"https://www.samsclub.com/" },
+    { store:"Costco · 12 ct Advanced", price:"$18.99", pp:"$1.58/roll", best:false, url:"https://www.costco.com/" },
+    { store:"Walmart · 8 ct", price:"$16.94", pp:"$2.12/roll", best:false, url:"https://www.walmart.com/" }
   ]}
 ];
 const ALERTS = [
-  {type:"hot", title:"🔥 Costco June–July coupon book is LIVE", detail:"New Member-Only Savings valid Jun 15 – Jul 19. Discounts auto-apply at checkout, no clipping needed.", date:"Jun 15"},
-  {type:"good", title:"Best unit price: Tide Spring Meadow PODS 156 ct", detail:"$21.99 after $6 off at Costco = $0.14/pod, the lowest per-pod price tracked this scan.", date:"Jun 15"},
-  {type:"good", title:"Charmin 30-roll drops to $20.49", detail:"$6.50 off at Costco — strongest paper deal of the cycle at $0.68/roll. Stock up.", date:"Jun 15"},
-  {type:"default", title:"OxiClean White Revive — still cheapest at Walmart", detail:"3 lb powder holds at $8.98 ($0.19/oz). Amazon 24-ct paks at $6.97 w/ Subscribe & Save for grab-and-go.", date:"Jun 15"},
-  {type:"default", title:"Cascade dishwasher pods best on Amazon S&S", detail:"Complete 78 ct at $11.49 ($0.15/pod) edges out Costco's $0.18/pod this week.", date:"Jun 15"}
+  { type:"hot", title:"🔥 Tide PODS 156 ct drops to $0.15/pod at Sam's Club", detail:"$23.98 after $6 instant savings — lowest per-pod price tracked this quarter. Stock up.", date:"Jun 19, 2026" },
+  { type:"good", title:"Costco Coupon Book live (Jun 15 – Jul 19)", detail:"Bounty −$5.60, Charmin −$6.60, Lysol Wipes $10.99 (−$3), Bounce −$2.50, Tide Pods −$6.", date:"Jun 19, 2026" },
+  { type:"good", title:"Cascade Platinum Plus 82 ct down to $23.79", detail:"Dropped from $26.69 at Costco — $0.29/pod, best bulk dishwasher value.", date:"Jun 19, 2026" },
+  { type:"good", title:"OxiClean White Revive tracked across 3 stores", detail:"Target Power Paks $5.99 (best), Walmart powder $8.97, Amazon liquid $11.99 S&S.", date:"Jun 19, 2026" },
+  { type:"good", title:"Kirkland Free & Clear holds $0.147/load", detail:"146-load jug at $21.49 remains the cheapest per-load liquid detergent for turnovers.", date:"Jun 19, 2026" }
 ];
 // =========================================
 
@@ -237,14 +232,14 @@ function calcAll() {
   const dish=(+document.getElementById('dish-month').value||15)*(+document.getElementById('dish-units').value||1);
   const clean=(+document.getElementById('clean-month').value||2)*(+document.getElementById('clean-units').value||1);
   const paper=(+document.getElementById('paper-month').value||4)*(+document.getElementById('paper-units').value||1);
-  const lSave=(0.25-0.09)*loads*12, dSave=(0.35-0.15)*dish*12, cSave=(5.50-2.75)*clean*12, pSave=(2.25-0.68)*paper*12;
-  document.getElementById('laundry-rec').innerHTML=`${loads} loads/month → Gain + OXI at Costco ($0.09/load)`;
+  const lSave=(0.25-0.09)*loads*12, dSave=(0.35-0.24)*dish*12, cSave=(5.50-4.0)*clean*12, pSave=(2.25-1.67)*paper*12;
+  document.getElementById('laundry-rec').innerHTML=`${loads} loads/month → buy ECOS at Costco ($0.09/load)`;
   document.getElementById('laundry-saving').textContent=`Save $${lSave.toFixed(0)}/yr vs retail`;
-  document.getElementById('dish-rec').innerHTML=`${dish} cycles/month → Cascade Complete on Amazon S&S ($0.15/pod)`;
+  document.getElementById('dish-rec').innerHTML=`${dish} cycles/month → Cascade Pacs at Costco ($0.24/pod)`;
   document.getElementById('dish-saving').textContent=`Save $${dSave.toFixed(0)}/yr vs retail`;
-  document.getElementById('clean-rec').innerHTML=`${clean} bottles/month → Lysol Wipes at Costco (~$2.75/tub)`;
+  document.getElementById('clean-rec').innerHTML=`${clean} bottles/month → Lysol at Costco (~$4/bottle)`;
   document.getElementById('clean-saving').textContent=`Save $${cSave.toFixed(0)}/yr vs retail`;
-  document.getElementById('paper-rec').innerHTML=`${paper} rolls/month → Charmin 30-roll at Costco ($0.68/roll)`;
+  document.getElementById('paper-rec').innerHTML=`${paper} rolls/month → Sam's Club bulk`;
   document.getElementById('paper-saving').textContent=`Save $${pSave.toFixed(0)}/yr vs retail`;
   const total=lSave+dSave+cSave+pSave;
   document.getElementById('annual-total').textContent=`$${Math.round(total)}`;
